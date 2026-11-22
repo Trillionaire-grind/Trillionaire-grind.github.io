@@ -1,10 +1,10 @@
 // Bump cache version so updated assets (e.g. glasses.css) are picked up.
-const CACHE_NAME = 'ar-glasses-v5';
+const CACHE_NAME = 'ar-glasses-v6';
 // Relative paths so this works under /glasses/ on GitHub Pages.
 const urlsToCache = [
   './',
   './index.html',
-  './glasses.css?v=8',
+  './glasses.css?v=9',
   './glasses.js',
   './manifest.json',
   'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js',

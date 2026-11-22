@@ -834,6 +834,10 @@ body::after {
 }
 
 /* Theme toggle (testing): light = transparent scrim; dark = black + gray panels */
+.fullscreen-toggle {
+    bottom: 138px;
+}
+
 .theme-toggle {
     position: fixed;
     bottom: 90px;

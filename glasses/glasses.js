@@ -70,6 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bindPointerHover(q('#destination-ui'));
         bindPointerHover(q('#datetime'));
         bindPointerHover(q('#theme-toggle'));
+        bindPointerHover(q('#fullscreen-toggle'));
         bindPointerHover(q('.modal-content'));
         bindPointerHover(q('#face-name-input'));
         bindPointerHover(q('#save-face-btn'));
@@ -80,8 +81,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const video = document.getElementById('video');
     const canvas = document.getElementById('face-canvas');
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas ? canvas.getContext('2d') : null;
     const tasks = document.querySelectorAll('.task');
+
+    // Pause camera + face recognition while focusing on UI/passthrough.
+    // Flip to true to re-enable getUserMedia + face-api loop.
+    const FACE_DETECTION_ENABLED = false;
 
     // Face recognition variables
     let faceMatcher = null;
@@ -283,17 +288,53 @@ document.addEventListener('DOMContentLoaded', () => {
         hideFaceModal();
     };
 
-    navigator.mediaDevices.getUserMedia({ video: true })
-        .then(stream => {
-            video.srcObject = stream;
-            video.play();
-            video.addEventListener('loadedmetadata', () => {
-                startFaceDetection();
+    if (FACE_DETECTION_ENABLED) {
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+                video.play();
+                video.addEventListener('loadedmetadata', () => {
+                    startFaceDetection();
+                });
+            })
+            .catch(err => {
+                console.error('Error accessing webcam:', err);
             });
-        })
-        .catch(err => {
-            console.error('Error accessing webcam:', err);
+    } else {
+        console.log('Face detection paused (FACE_DETECTION_ENABLED = false).');
+    }
+
+    // Fullscreen helper (Android Chrome needs a user gesture)
+    const fullscreenBtn = document.getElementById('fullscreen-toggle');
+    const requestFs = (el) => {
+        if (el.requestFullscreen) return el.requestFullscreen();
+        if (el.webkitRequestFullscreen) return el.webkitRequestFullscreen();
+        if (el.webkitRequestFullScreen) return el.webkitRequestFullScreen();
+    };
+    const exitFs = () => {
+        if (document.exitFullscreen) return document.exitFullscreen();
+        if (document.webkitExitFullscreen) return document.webkitExitFullscreen();
+    };
+    const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const syncFullscreenBtn = () => {
+        if (!fullscreenBtn) return;
+        fullscreenBtn.textContent = isFs() ? 'Exit FS' : 'Full';
+        fullscreenBtn.setAttribute('aria-pressed', isFs() ? 'true' : 'false');
+    };
+    if (fullscreenBtn) {
+        fullscreenBtn.addEventListener('click', async () => {
+            try {
+                if (isFs()) await exitFs();
+                else await requestFs(document.documentElement);
+            } catch (err) {
+                console.warn('Fullscreen request failed:', err);
+            }
+            syncFullscreenBtn();
         });
+        document.addEventListener('fullscreenchange', syncFullscreenBtn);
+        document.addEventListener('webkitfullscreenchange', syncFullscreenBtn);
+        syncFullscreenBtn();
+    }
 
     // Task toggle
     tasks.forEach(task => {
