@@ -8,10 +8,13 @@
   <link rel="stylesheet" href="fatLossViews/naples/landing.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MW3X255274"></script>
   <script>
+    // Use explicit campaign links for comparisons. The newspaper letter is the default.
+    const copyVariant = new URLSearchParams(location.search).get("copy") === "short" ? "short" : "long";
+    document.documentElement.dataset.copy = copyVariant;
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag("js", new Date());
-    gtag("config", "G-MW3X255274");
+    gtag("config", "G-MW3X255274", { copy_variant: copyVariant });
   </script>
   <script type="module" src="fatLossViews/naples/landing.js"></script>
 </head>
@@ -39,9 +42,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
           Naples, FL <span></span> For men over 40
         </p>
-        <h1 id="headline">Lose 10 pounds<br>in <em>90 days.<svg viewBox="0 0 350 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 16Q149 -6 347 9Q351 12 341 12Q176 5 9 20Z"/></svg></em></h1>
-        <p class="pledge">Or I’ll pay you <a href="#promise">double your money back.</a></p>
-        <p class="intro">A local chef prepares your meals. A personal trainer leads your workouts. I track your progress and adjust your plan every week.</p>
+        <h1 id="headline"><span class="long-copy">How to burn off<br>10 pounds of fat<br>in </span><span class="short-copy">Lose 10 pounds<br>in </span><em>90 days.<svg viewBox="0 0 350 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 16Q149 -6 347 9Q351 12 341 12Q176 5 9 20Z"/></svg></em></h1>
+        <p class="pledge long-copy">Or <a href="#promise">double your money back, guaranteed!</a></p>
+        <p class="intro long-copy">Naples coach is looking for 4 local men over 40 who want to lose their gut without running, starving, or giving up the foods they love!</p>
+        <p class="pledge short-copy">Or I’ll pay you <a href="#promise">double your money back.</a></p>
+        <p class="intro short-copy">A local chef prepares your meals. A personal trainer leads your workouts. I track your progress and adjust your plan every week.</p>
         <a class="book primary" href="#booking" data-book="hero">Book my free 15-minute call</a>
         <p class="availability">Four men per group<span data-cohort hidden> · Apply by Dec 31 · Starts Jan 4</span></p>
       </div>
@@ -90,7 +95,7 @@
     </section>
 
     <section id="coach" class="wrap story">
-      <div>
+      <div class="short-copy">
         <p class="kicker">A note from Siguineau</p>
         <h2>Why I take just <em>four men</em> at a time.</h2>
         <p>I used to wear sweaters through the summer to hide my body. For years, I’d lose a few pounds and gain them right back.</p>
@@ -98,6 +103,57 @@
         <p>That’s why I brought a chef and a trainer into the program. I keep the group small so I can review your progress myself and make changes that fit your schedule.</p>
         <a href="#booking" class="text-link" data-book="coach">Talk to me about your goals <span aria-hidden="true">→</span></a>
       </div>
+      <article class="long-copy letter">
+        <p class="kicker">A letter from Siguineau</p>
+        <h2>Dear Friend,</h2>
+        <p>If you are over 40, your belt is tighter than it was five years ago, and the diets you tried did not stick, this letter is for you.</p>
+        <p><strong>You are not lazy. You are busy.</strong> You run a business or a career, and nobody ever gave you a plan that fits that life.</p>
+        <p>My name is Siguineau. I live here in Naples, and I am writing to ask you for a favor.</p>
+        <p>If you say yes, you will be helping me with my coaching program. And I will gladly pay you for your help. Double, in fact. More on that in a moment.</p>
+        <p>Here is why you should listen to me. I was fat my entire childhood. I wore sweaters in the summer to hide my body. I skipped the pool because I had man boobs. Some days they were bigger than the chest of the girl I had a crush on. It was a terrible time.</p>
+        <p>At my worst, I was 5'10" and 185 pounds.</p>
+        <p><strong>185 is not that bad, right?</strong></p>
+        <p>That is exactly what made it dangerous. You see, at that weight I had barely any muscle.</p>
+        <p>I was what fitness pros call “skinny fat.” The scale said a little overweight. My body fat said obese. I had less muscle than I have today at 135 pounds, which means at 185 I was carrying over 70 pounds of pure fat.</p>
+        <p>That put me above 40% body fat. For men, obesity starts at 25%.</p>
+        <p>If the scale says you are fine or just a little overweight, yet you have man boobs, love handles, or a belly, you may be in the same spot.</p>
+        <p>For four years I tried to fix it. Calisthenics. Eating “clean.” Cutting food when I felt fat, eating more when I felt too skinny. I would lose 4 pounds and gain 3 back. It took me a whole year to lose 10 pounds.</p>
+        <p>Then I heard a fitness coach named <strong>Brandon Carter</strong> say something that stuck with me:</p>
+        <blockquote>“If you ain’t tracking, you’re slacking.”</blockquote>
+        <p>He was right. I was slacking. For four years I guessed. I never once counted what I ate.</p>
+        <p>So I started tracking everything. <strong>My food. My steps. My workouts. Every single day.</strong></p>
+
+        <h3>In 90 days I lost <em>10 pounds.</em></h3>
+        <p>The same 10 pounds that took me 1 year of struggling came off in 90 days. Today I am 135 pounds at 5'10" and close to 10% body fat.</p>
+        <p>It took me years of failing to find the secret to losing maximum fat with minimum effort. You do not have to spend those years. You get the same framework I used, starting on day one.</p>
+        <p>Now you might be thinking:</p>
+        <blockquote>“Good for you, kid. You are 29. I’m over 40, I run a business, and I do not have time for this.”</blockquote>
+        <p><strong>Fair. That is exactly why I built this program for men like you.</strong></p>
+        <p>Here is the strange truth about fat loss after 40. It is not your age and it is not your metabolism. It is math nobody showed you. And most importantly, it is tracking.</p>
+        <p>One chocolate chip cookie takes about 10,000 steps to burn off. If you are like most men I talk to, you walk off zero cookies a day and eat three.</p>
+        <p><strong>Here is the catch. Tracking works. It also takes time.</strong></p>
+        <p>I am 29 with few responsibilities, so I have more time than money. I can spend hours every week planning meals, shopping, cooking, cleaning, and weighing every single ingredient I eat.</p>
+        <p>You cannot. Your time is worth too much. Every hour you spend weighing chicken is an hour taken from your business, your family, or the little free time you have left.</p>
+        <p>That is why most busy men quit. The plan works. It just costs more hours than they have.</p>
+        <p>So I built a way for you to skip all of it. I call it</p>
+        <h3>How To Lose Fat With <em>Minimum Effort.</em></h3>
+        <p>You never hunt for recipes. You never count macros. You never shop, cook, or clean. You never search for a gym or a trainer. My local chef partner prepares meals that fit your plan and actually taste good, and I handle the rest:</p>
+        <ul>
+          <li>Your meals are prepared by a local chef partner, and you pay for the food at cost.</li>
+          <li>Your gym membership is included.</li>
+          <li>A personal trainer partner runs your workouts.</li>
+          <li>I set your calorie and step targets, check your numbers every week, and adjust the moment you stall.</li>
+          <li>No running. No starving. No pills, no shakes, no gimmicks. Not even peptides. I am not against them, the program is simply designed to work without them.</li>
+        </ul>
+        <p>Here is my promise. Follow the program for 90 days. If you do not lose at least 10 pounds, I will pay you <a href="#promise"><strong>DOUBLE what you paid me.</strong></a> I can make that promise because the program works when you follow it.</p>
+        <p>Let me be straight with you. This is a premium, done for you program. It is not cheap and it is not for everyone. If you want a $20 diet plan, this is not it. It is for successful men who want to finally lose the gut, look better, get stronger, and live a longer, healthier life. What is the point of success if you cannot enjoy it?</p>
+        <p><strong>I only take 4 men at a time,</strong> because I personally handle every client to make sure you get the best results. This is not a cookie cutter diet plan handed to everyone.</p>
+        <p>We all have different preferences. Your plan is built to fit you, not the other way around.</p>
+        <p>That is why I can guarantee it. If you do not lose 10 pounds in 90 days, I will pay you double what you paid me.</p>
+        <p>In return, I ask for one favor. When you hit your goal, let me share your results so I can help more men here in Naples.</p>
+        <blockquote>“Imagine stepping on the scale on Day 90 and seeing 10 pounds gone, while somebody else handled your meals...”</blockquote>
+        <a href="#booking" class="book primary" data-book="coach">Book my free 15-minute call</a>
+      </article>
       <aside aria-labelledby="bonuses">
         <h3 id="bonuses"><em>Free bonuses</em> when you join</h3>
         <ul>
@@ -139,6 +195,25 @@
           <li>Send scale photos on Days 1, 45 and 90.</li>
           <li>Submit your claim within 14 days of Day 90.</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="wrap split long-copy closing">
+      <h2>So let me ask you <em>a few questions:</em></h2>
+      <div>
+        <p>Are you tired of looking down and seeing the same gut?</p>
+        <p>Would you like to lose 10 pounds without running or starving?</p>
+        <p>Would you follow a simple plan for 90 days if someone else handled your meals and workouts?</p>
+        <p>Would you try it if I paid you double when it does not work?</p>
+        <p><strong>If you answered yes, you are exactly the man I am looking for.</strong></p>
+        <p data-cohort hidden><strong>Deadline: December 31.</strong> Be the new you before the New Year. Program starts Monday, January 4.</p>
+        <p class="kicker">Vital note!</p>
+        <p><strong>Please do not send any money. Book your free 15 minute call first.</strong></p>
+        <p>Getting started is easy. <a href="#booking" data-book="letter">Pick a time for your free 15 minute call.</a> You answer 3 quick questions, so I know if you are a fit before we talk.</p>
+        <p>Sincerely,</p>
+        <img src="fatLossViews/naples/signature.webp" alt="" width="490" height="150" loading="lazy">
+        <p><strong>Siguineau</strong><br>Founder, Fat Loss Maxxing</p>
+        <p><strong>P.S.</strong> Remember, you risk nothing. Lose 10 pounds in 90 days or I pay you double. Only 4 spots<span data-cohort hidden>, and the deadline is December 31</span>. <a href="#booking" data-book="postscript">Book your free call today.</a></p>
       </div>
     </section>
 
