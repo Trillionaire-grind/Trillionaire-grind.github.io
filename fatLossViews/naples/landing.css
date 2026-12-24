@@ -83,6 +83,9 @@ nav { gap: clamp(20px, 2.6vw, 44px); font-size: .93rem; font-weight: 650; }
 }
 .primary:hover { color: white; background: #b8321a; }
 .primary:active { transform: translateY(3px); box-shadow: none; }
+.program-action { text-align: center; padding-bottom: 3rem; }
+.letter p + .book, ul + .book, .bonus-total + .book, details + .book { margin-top: 1.5rem; }
+.mobile-booking { display: none; }
 
 .hero, .story, .split, .benefits { display: grid; align-items: center; }
 .hero {
@@ -227,6 +230,19 @@ iframe { border: none; width: 100%; flex: 1; }
   .story, .split { gap: 6%; }
 }
 @media (max-width: 760px) {
+  html { scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  body:has(.mobile-booking:not([hidden])) { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  body:not(:has(dialog[open])) .mobile-booking:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    padding: 10px 5.5% calc(14px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px #19191612;
+  }
+  .mobile-booking .book { display: flex; margin-inline: auto; max-width: 530px; padding-block: .85em; }
   .wrap { width: min(89%, 530px); }
   .masthead { min-height: 70px; }
   .brand { font-size: clamp(.86rem, 4.3vw, 1.22rem); }

@@ -18,6 +18,20 @@ for (const note of document.querySelectorAll("[data-cohort]")) {
 
 let placement;
 let booked = false;
+const mobileBooking = document.querySelector(".mobile-booking");
+// The fixed bar fills the gaps between in-page buttons without moving the letter.
+const visibleActions = new Set();
+const actionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting && entry.intersectionRatio >= 0.4) visibleActions.add(entry.target);
+    else visibleActions.delete(entry.target);
+  }
+  mobileBooking.hidden = booked || visibleActions.size > 0;
+}, { threshold: [0, 0.4, 1] });
+for (const action of document.querySelectorAll("main .book, footer")) {
+  actionObserver.observe(action);
+}
+
 function track(event, source = placement) {
   window.gtag?.("event", event, {
     form_name: "naples_consultation",
@@ -54,6 +68,7 @@ window.addEventListener("message", (event) => {
   if (event.data?.event === "calendly.date_and_time_selected") track("naples_time_selected");
   if (event.data?.event === "calendly.event_scheduled") {
     booked = true;
+    mobileBooking.hidden = true;
     track("naples_call_booked");
   }
 });
