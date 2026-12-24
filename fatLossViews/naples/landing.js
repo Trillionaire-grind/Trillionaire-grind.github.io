@@ -11,12 +11,19 @@ for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "u
 directLink.href = calendar.href;
 
 // The newspaper cohort closes at midnight in Naples. Keep the general call available.
-document.querySelector("[data-cohort]").hidden = Date.now() >= Date.parse("2027-01-01T00:00:00-05:00");
+const cohortClosed = Date.now() >= Date.parse("2027-01-01T00:00:00-05:00");
+for (const note of document.querySelectorAll("[data-cohort]")) {
+  note.hidden = cohortClosed;
+}
 
 let placement;
 let booked = false;
 function track(event, source = placement) {
-  window.gtag?.("event", event, { form_name: "naples_consultation", placement: source });
+  window.gtag?.("event", event, {
+    form_name: "naples_consultation",
+    placement: source,
+    copy_variant: document.documentElement.dataset.copy,
+  });
 }
 
 for (const link of document.querySelectorAll("[data-book]")) {

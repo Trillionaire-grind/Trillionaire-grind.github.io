@@ -24,6 +24,8 @@
   --serif: "DM Serif Display", Georgia, serif;
 }
 * { box-sizing: border-box; }
+html:not([data-copy="short"]) .short-copy,
+html[data-copy="short"] .long-copy { display: none; }
 body {
   margin: 0;
   color: var(--ink);
@@ -145,6 +147,13 @@ figcaption small { display: block; font-size: .65em; text-transform: uppercase; 
 .seal .twice { font-size: 56px; letter-spacing: -4px; }
 
 #program, #booking { background: var(--ink); color: var(--paper); }
+.program-intro {
+  max-width: 42ch;
+  padding-top: 1.6em;
+  font: italic clamp(1.5rem, 2.4vw, 2.1rem)/1.25 var(--serif);
+  text-align: center;
+  text-wrap: balance;
+}
 .benefits { grid-template-columns: repeat(3, 1fr); align-items: start; padding-block: 52px; }
 .benefits div { padding-inline: clamp(25px, 3.7vw, 55px); }
 .benefits div:first-child { padding-left: 0; }
@@ -158,6 +167,25 @@ figcaption small { display: block; font-size: .65em; text-transform: uppercase; 
 .story h2, .split h2 { text-wrap: balance; }
 .kicker + h2 { margin-top: 16px; }
 .story p:not(.kicker) { margin-top: 1.25em; }
+.letter { font-size: 1.125rem; line-height: 1.7; }
+.letter h3 { margin-top: 1.25em; }
+.letter blockquote {
+  margin: 1em 0;
+  padding-left: .85em;
+  border-left: 3px solid var(--red);
+  font: italic clamp(1.5rem, 2.1vw, 2rem)/1.25 var(--serif);
+  letter-spacing: -.02em;
+}
+.closing p + p { margin-top: 1em; }
+.closing .kicker + p { margin-top: .35em; }
+.closing img { display: block; width: 180px; height: auto; margin-block: .5em; }
+@media (min-width: 761px) {
+  html:not([data-copy="short"]) .story aside {
+    align-self: start;
+    position: sticky;
+    top: 1.5rem;
+  }
+}
 .text-link { display: inline-block; font-weight: 750; margin-top: 1.4em; }
 aside { padding: clamp(24px, 3vw, 52px); background: #f1ede2; border-block: 3px double var(--ink); }
 h3 { font-size: clamp(1.9rem, 2.7vw, 2.4rem); text-wrap: balance; }
