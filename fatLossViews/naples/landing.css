@@ -222,7 +222,7 @@ iframe { border: none; width: 100%; flex: 1; }
   .dialog-bar { padding: 10px 12px; font-size: .81rem; }
 }
 @media (max-width: 440px), (min-width: 761px) and (max-width: 990px) {
-  aside li span { margin-left: 0; }
+  aside li span { flex-basis: 100%; }
 }
 @media (max-width: 360px) {
   .outline::after { display: none; }
