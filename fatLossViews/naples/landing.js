@@ -1,0 +1,52 @@
+import "./naplesLandingVersion.js";
+
+const calendar = new URL(document.querySelector("#calendar-link").href);
+const dialog = document.querySelector("dialog");
+const frame = dialog.querySelector("iframe");
+const directLink = document.querySelector("#external");
+const campaign = new URLSearchParams(location.search);
+for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+  if (campaign.has(key)) calendar.searchParams.set(key, campaign.get(key));
+}
+directLink.href = calendar.href;
+
+// The newspaper cohort closes at midnight in Naples. Keep the general call available.
+document.querySelector("[data-cohort]").hidden = Date.now() >= Date.parse("2027-01-01T00:00:00-05:00");
+
+let placement;
+let booked = false;
+function track(event, source = placement) {
+  window.gtag?.("event", event, { form_name: "naples_consultation", placement: source });
+}
+
+for (const link of document.querySelectorAll("[data-book]")) {
+  link.href = calendar.href;
+  link.addEventListener("click", (event) => {
+    placement = link.dataset.book;
+    track("naples_booking_click");
+    if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!frame.hasAttribute("src")) {
+      const embed = new URL(calendar);
+      embed.searchParams.set("embed_domain", location.hostname);
+      embed.searchParams.set("embed_type", "Inline");
+      frame.src = embed.href;
+    }
+    dialog.showModal();
+  });
+}
+
+directLink.addEventListener("click", () => track("naples_direct_calendar"));
+for (const link of document.querySelectorAll("[data-contact]")) {
+  link.addEventListener("click", () => track("naples_email_click", dialog.open ? "calendar" : link.closest("section").id));
+}
+
+// Only count a confirmed appointment from this embed. Never forward invitee details.
+window.addEventListener("message", (event) => {
+  if (event.origin !== calendar.origin || event.source !== frame.contentWindow || booked) return;
+  if (event.data?.event === "calendly.date_and_time_selected") track("naples_time_selected");
+  if (event.data?.event === "calendly.event_scheduled") {
+    booked = true;
+    track("naples_call_booked");
+  }
+});
